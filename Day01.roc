@@ -5,8 +5,8 @@ Day01 :: {}.{
 	day_01 = {
 		parse: |lines| {
 			lines
-				.map(|line| U64.from_str(line).ok_or(0))
-				.fold(
+				|> Iter.map(|line| U64.from_str(line).ok_or(0))
+				|> Iter.fold(
 					Dict.empty(),
 					|acc, number| match acc.get(number) {
 						Ok(count) => acc.insert(number, count + 1.U64)
@@ -56,5 +56,5 @@ test_input =
 		|> Str.split_on("\n")
 		|> List.iter
 
-expect ((Day01.day_01.parse)(test_input) |> Day01.day_01.part_01) == 186276
-expect ((Day01.day_01.parse)(test_input) |> Day01.day_01.part_02) == 193050
+expect (test_input |> Day01.day_01.parse |> Day01.day_01.part_01) == 186276
+expect (test_input |> Day01.day_01.parse |> Day01.day_01.part_02) == 193050
