@@ -1,16 +1,16 @@
-import cli.Utc
+import cli.Monotonic
 
 Solution(parsed) := { parse : Iter(Str) -> parsed, part_01 : parsed -> U64, part_02 : parsed -> U64 }.{
 	run! = |self, lines| {
-		time_start = Utc.now!()
+		time_start = Monotonic.now!()
 		parsed = (self.parse)(lines)
-		time_parsed = Utc.now!()
+		time_parsed = Monotonic.now!()
 
 		result_01 = (self.part_01)(parsed)
-		time_part_01 = Utc.now!()
+		time_part_01 = Monotonic.now!()
 
 		result_02 = (self.part_02)(parsed)
-		time_part_02 = Utc.now!()
+		time_part_02 = Monotonic.now!()
 
 		{
 			parse: time_parsed.since(time_start),
